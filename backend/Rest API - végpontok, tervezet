@@ -1,0 +1,168 @@
+1. Felhasználók és jogosultságok
+Szerepkörök (/api/szerepkorok)
+GET /api/szerepkorok – Összes szerepkör listázása (pl. admin, edző, sportoló)
+GET /api/szerepkorok/:id – Egy adott szerepkör adatlapja ID alapján
+POST /api/szerepkorok – Új szerepkör létrehozása
+PUT /api/szerepkorok/:id – Szerepkör adatainak teljes cseréje
+PATCH /api/szerepkorok/:id – Szerepkör részleges módosítása
+DELETE /api/szerepkorok/:id – Szerepkör törlése, ha nincs hozzárendelve felhasználó
+
+Felhasználók (/api/felhasznalok)
+GET /api/felhasznalok – Összes regisztrált felhasználó listázása
+GET /api/felhasznalok/:id – Egy felhasználó adatlapja ID alapján
+GET /api/felhasznalok?szerepkor_id=2 – Felhasználók szűrése szerepkör szerint
+GET /api/felhasznalok?nev=Kovacs – Felhasználók keresése név alapján
+POST /api/felhasznalok – Új felhasználó rögzítése
+PUT /api/felhasznalok/:id – Felhasználó adatainak teljes cseréje
+PATCH /api/felhasznalok/:id – Felhasználó részleges módosítása (pl. telefonszám, email)
+DELETE /api/felhasznalok/:id – Felhasználó törlése, ha az üzleti szabály engedi
+
+Edzők (/api/edzok)
+GET /api/edzok – Összes edző listázása
+GET /api/edzok/:id – Egy edző adatlapja ID alapján
+GET /api/edzok?vegzettseg=UEFA – Edzők szűrése végzettség alapján
+POST /api/edzok – Új edző rögzítése meglévő felhasználóhoz
+PUT /api/edzok/:id – Edző adatainak teljes cseréje
+PATCH /api/edzok/:id – Edző adatainak részleges módosítása
+DELETE /api/edzok/:id – Edző törlése, ha nincs aktív csoportja
+
+Sportolók (/api/sportolok)
+GET /api/sportolok – Összes sportoló listázása
+GET /api/sportolok/:id – Egy sportoló adatlapja ID alapján
+GET /api/sportolok?igazolas_szam=12345 – Sportoló keresése igazolásszám alapján
+GET /api/sportolok?lejartOrvosi=true – Lejárt orvosi engedéllyel rendelkező sportolók listázása
+POST /api/sportolok – Új sportoló rögzítése
+PUT /api/sportolok/:id – Sportoló adatainak teljes cseréje
+PATCH /api/sportolok/:id – Sportoló részleges módosítása (pl. orvosi érvényesség frissítése)
+DELETE /api/sportolok/:id – Sportoló törlése
+
+2. Sportszakmai törzsadatok és csoportok
+Sportágak (/api/sportagak)
+GET /api/sportagak – Összes sportág listázása
+GET /api/sportagak/:id – Egy sportág adatlapja ID alapján
+POST /api/sportagak – Új sportág rögzítése
+PUT /api/sportagak/:id – Sportág adatainak teljes cseréje
+PATCH /api/sportagak/:id – Sportág nevének módosítása
+DELETE /api/sportagak/:id – Sportág törlése, ha nem tartozik hozzá csoport vagy felszerelés
+
+Korosztályok (/api/korosztalyok)
+GET /api/korosztalyok – Összes korosztály listázása (pl. U12, U16, felnőtt)
+GET /api/korosztalyok/:id – Egy korosztály adatlapja ID alapján
+GET /api/korosztalyok?eletkor=14 – Megfelelő korosztály szűrése életkor alapján
+POST /api/korosztalyok – Új korosztály rögzítése
+PUT /api/korosztalyok/:id – Korosztály adatainak teljes cseréje
+PATCH /api/korosztalyok/:id – Korosztály korhatárainak részleges módosítása
+DELETE /api/korosztalyok/:id – Korosztály törlése
+
+Csoportok (/api/csoportok)
+GET /api/csoportok – Összes edzéscsoport listázása
+GET /api/csoportok/:id – Egy csoport adatlapja ID alapján
+GET /api/csoportok?sportag_id=1 – Csoportok szűrése sportág szerint
+GET /api/csoportok?korosztaly_id=3 – Csoportok szűrése korosztály szerint
+GET /api/csoportok?edzo_id=5 – Egy adott edzőhöz tartozó csoportok listázása
+POST /api/csoportok – Új csoport létrehozása
+PUT /api/csoportok/:id – Csoport adatainak teljes cseréje
+PATCH /api/csoportok/:id – Csoport részleges módosítása (pl. havi tagdíj vagy edző módosítása)
+DELETE /api/csoportok/:id – Csoport törlése
+
+3. Tagság és pénzügyek
+Tagság státuszok (/api/tagsag_statuszok)
+GET /api/tagsag_statuszok – Összes tagsági státusz listázása (pl. aktív, szüneteltetett, kilépett)
+GET /api/tagsag_statuszok/:id – Egy státusz adatlapja ID alapján
+POST /api/tagsag_statuszok – Új státusz rögzítése
+PUT /api/tagsag_statuszok/:id – Státusz adatainak teljes cseréje
+PATCH /api/tagsag_statuszok/:id – Státusz megnevezésének módosítása
+DELETE /api/tagsag_statuszok/:id – Státusz törlése
+
+Sportoló tagságok (/api/sportolo_tagsagok)
+GET /api/sportolo_tagsagok – Összes tagsági jogviszony listázása
+GET /api/sportolo_tagsagok/:id – Egy adott tagság adatlapja ID alapján
+GET /api/sportolo_tagsagok?sportolo_id=10 – Egy sportoló összes csoporttagsága
+GET /api/sportolo_tagsagok?csoport_id=2 – Egy adott csoport teljes névsora
+GET /api/sportolo_tagsagok?statusz_id=1 – Csak az aktív státuszú tagságok szűrése
+POST /api/sportolo_tagsagok – Sportoló felvétele egy csoportba (új tagság)
+PUT /api/sportolo_tagsagok/:id – Tagság adatainak teljes cseréje
+PATCH /api/sportolo_tagsagok/:id – Tagság részleges módosítása (pl. egyedi kedvezmény vagy kilépés dátuma)
+DELETE /api/sportolo_tagsagok/:id – Tagság törlése
+
+Tagdíj előírások (/api/tagdij_eloirasok)
+GET /api/tagdij_eloirasok – Összes tagdíj előírás listázása
+GET /api/tagdij_eloirasok/:id – Egy előírás adatlapja ID alapján
+GET /api/tagdij_eloirasok?tagsag_id=15 – Adott tagsághoz tartozó előírások lekérése
+GET /api/tagdij_eloirasok?allapot=fizetetlen – Hátralékos (befizetetlen) előírások szűrése
+GET /api/tagdij_eloirasok?hataridoElott=2026-12-01 – Lejáró határidejű előírások szűrése
+POST /api/tagdij_eloirasok – Új tagdíj előírás rögzítése
+PUT /api/tagdij_eloirasok/:id – Előírás adatainak teljes cseréje
+PATCH /api/tagdij_eloirasok/:id – Előírás állapotának módosítása (pl. fizetve státuszra)
+DELETE /api/tagdij_eloirasok/:id – Előírás törlése, ha még nincs hozzá befizetés
+
+Befizetések (/api/befizetesek)
+GET /api/befizetesek – Összes beérkezett befizetés listázása
+GET /api/befizetesek/:id – Egy befizetés bizonylati adatlapja ID alapján
+GET /api/befizetesek?eloiras_id=20 – Egy konkrét előíráshoz tartozó befizetések lekérése
+GET /api/befizetesek?fizetesi_mod=atutalas – Befizetések szűrése fizetési mód szerint (készpénz/átutalás)
+POST /api/befizetesek – Új befizetés rögzítése
+PUT /api/befizetesek/:id – Befizetés adatainak teljes cseréje
+PATCH /api/befizetesek/:id – Befizetés részleges módosítása
+DELETE /api/befizetesek/:id – Befizetés sztornózása (törlése)
+
+4. Események és jelenlét
+Helyszínek (/api/helyszinek)
+GET /api/helyszinek – Összes edzés- és versenyhelyszín listázása
+GET /api/helyszinek/:id – Egy helyszín adatlapja ID alapján
+POST /api/helyszinek – Új helyszín rögzítése
+PUT /api/helyszinek/:id – Helyszín adatainak teljes cseréje
+PATCH /api/helyszinek/:id – Helyszín címének vagy nevének módosítása
+DELETE /api/helyszinek/:id – Helyszín törlése
+
+Események (/api/esemenyek)
+GET /api/esemenyek – Összes edzés, mérkőzés és rendezvény listázása
+GET /api/esemenyek/:id – Egy esemény adatlapja ID alapján
+GET /api/esemenyek?csoport_id=2 – Egy adott csoport eseményeinek szűrése
+GET /api/esemenyek?helyszin_id=1 – Egy helyszínhez tartozó események lekérése
+GET /api/esemenyek?datumTol=2026-11-01&datumIg=2026-11-30 – Események szűrése időintervallumra
+POST /api/esemenyek – Új esemény (edzés/verseny) kiírása
+PUT /api/esemenyek/:id – Esemény adatainak teljes cseréje
+PATCH /api/esemenyek/:id – Esemény időpontjának vagy helyszínének módosítása
+DELETE /api/esemenyek/:id – Esemény törlése
+
+Jelenléti ív (/api/jelenleti_iv)
+GET /api/jelenleti_iv – Összes jelenléti bejegyzés listázása
+GET /api/jelenleti_iv/:id – Egy jelenléti bejegyzés adatlapja ID alapján
+GET /api/jelenleti_iv?esemeny_id=42 – Egy konkrét esemény részvételi listája
+GET /api/jelenleti_iv?sportolo_id=10&resztvett=1 – Egy sportoló igazolt részvételeinek lekérése
+POST /api/jelenleti_iv – Jelenlét rögzítése egy sportolóhoz
+PUT /api/jelenleti_iv/:id – Jelenléti adat teljes cseréje
+PATCH /api/jelenleti_iv/:id – Részvételi státusz (részt vett / hiányzott) módosítása
+DELETE /api/jelenleti_iv/:id – Jelenléti bejegyzés törlése
+
+5. Felszerelések
+Felszerelések (/api/felszerelesek)
+GET /api/felszerelesek – Összes sporteszköz és felszerelés listázása
+GET /api/felszerelesek/:id – Egy felszerelés adatlapja ID alapján
+GET /api/felszerelesek?sportag_id=1 – Felszerelések szűrése sportág szerint
+GET /api/felszerelesek?leltari_szam=F-001 – Eszköz keresése leltári szám alapján
+POST /api/felszerelesek – Új felszerelés felvétele a leltárba
+PUT /api/felszerelesek/:id – Felszerelés adatainak teljes cseréje
+PATCH /api/felszerelesek/:id – Felszerelés részleges módosítása
+DELETE /api/felszerelesek/:id – Felszerelés törlése a leltárból
+
+Felszerelés kiadások (/api/felszereles_kiadasok)
+GET /api/felszereles_kiadasok – Összes eszközkiadás listázása
+GET /api/felszereles_kiadasok/:id – Egy kiadási bizonylat adatlapja ID alapján
+GET /api/felszereles_kiadasok?sportolo_id=10 – Egy sportolónál lévő eszközök lekérése
+GET /api/felszereles_kiadasok?visszaadatlan=true – Még vissza nem hozott felszerelések szűrése
+POST /api/felszereles_kiadasok – Új felszerelés kiadása sportolónak
+PUT /api/felszereles_kiadasok/:id – Kiadási rekord teljes cseréje
+PATCH /api/felszereles_kiadasok/:id – Visszavétel dátumának rögzítése (részleges módosítás)
+DELETE /api/felszereles_kiadasok/:id – Kiadási bejegyzés törlése
+
+6. Kiegészítő modulok (Autentikáció és Statisztika)
+Autentikáció (/api/auth)
+POST /api/auth/register – Új felhasználó regisztrálása a rendszerbe
+POST /api/auth/login – Bejelentkezés és hitelesítő token (JWT) igénylése
+GET /api/auth/me – Bejelentkezett felhasználó saját profiladatainak lekérése
+
+Statisztikák (/api/statisztikak)
+GET /api/statisztikak/bevetelek – Havi és éves tagdíjbevételek összesítése
+GET /api/statisztikak/reszvetel – Csoportok és sportolók edzéslátogatottsági statisztikái
