@@ -57,34 +57,7 @@ flowchart TD
 *(A teljes méretű nézethez kattints a képre!)*
 
 ## 5. Egyed–kapcsolat diagram
-```mermaid
-Egyed-kapcsolat diagram
-    FELHASZNALOK ||--o{ SZEREPKOROK : "rendelkezik (N:M)"
-    FELHASZNALOK ||--o| EDZOK : "edzői profil"
-    FELHASZNALOK ||--o| SPORTOLOK : "sportolói profil"
-    FELHASZNALOK ||--o{ BEFIZETESEK : "rögzíti"
-    FELHASZNALOK ||--o{ FELSZERELES_KIADASOK : "kiadja"
 
-    SPORTAGAK ||--o{ CSOPORTOK : "tartozik hozzá"
-    KOROSZTALYOK ||--o{ CSOPORTOK : "besorolás"
-    EDZOK ||--o{ CSOPORTOK : "vezeti"
-
-    SPORTOLOK ||--o{ SPORTOLO_TAGSAGOK : "tagja"
-    CSOPORTOK ||--o{ SPORTOLO_TAGSAGOK : "tagjai"
-    TAGSAG_STATUSZOK ||--o{ SPORTOLO_TAGSAGOK : "státusza"
-
-    CSOPORTOK ||--o{ ESEMENYEK : "szervezi"
-    HELYSZINEK ||--o{ ESEMENYEK : "helyszíne"
-    ESEMENYEK ||--o{ JELENLETI_IV : "rögzítve"
-    SPORTOLOK ||--o{ JELENLETI_IV : "részt vesz"
-
-    SPORTOLO_TAGSAGOK ||--o{ TAGDIJ_ELOIRASOK : "előírás"
-    TAGDIJ_ELOIRASOK ||--o{ BEFIZETESEK : "teljesítés"
-
-    SPORTAGAK ||--o{ FELSZERELESEK : "eszközei"
-    FELSZERELESEK ||--o{ FELSZERELES_KIADASOK : "kölcsönzése"
-    SPORTOLOK ||--o{ FELSZERELES_KIADASOK : "kölcsönzi"
-```
 ## 6. Adatbázistáblák
 
 
