@@ -1,59 +1,23 @@
-Vizsgaremek2026-2027 – Vidéki sportegyesület működését elősegítő alkalmazásKészítők: Kánnár Ádám – Ötvös BarnabásProjektterv: egy vidéki sportegyesület napi működését, tag- és edzőnyilvántartását, tagdíj- és pénzügyi adminisztrációját, edzés- és eseménynaptárát, valamint szertárkészletét támogató webalkalmazás MySQL, Node.js, Express és React segítségével.📑 TartalomjegyzékA projekt céljaFunkcionális követelményekRendszerarchitektúraAdatmodellEgyed–kapcsolat diagramAdatbázistáblákREST API tervReact felületProjektstruktúraFejlesztési ütemtervÜzleti szabályokTesztelési tervDokumentáció és forrásokProjektcsapat és feladatmegosztásTelepítés és futtatásÁtadási feltételek1. A projekt céljaA projekt célja egy olyan komplex webes szoftveralkalmazás elkészítése, amely valódi problémára nyújt hatékony megoldást: jelentősen megkönnyíti egy vidéki sportegyesület napi működését, adminisztrációját és belső kommunikációját. A kisebb egyesületek gyakran szembesülnek azzal a kihívással, hogy a tagjaik nyilvántartása, a tagdíjak beszedése, az edzéslátogatottság, a pénzügyek és a kiadott felszerelések nyomon követése papír alapon történik.Az általunk fejlesztendő rendszer egyetlen központi, könnyen kezelhető és átlátható platformra terelné ezeket a folyamatokat. A React a felhasználói felületet, a Node.js + Express a REST API-t, a MySQL pedig az adatok tartós tárolását biztosítja. Az alkalmazás reszponzív kialakításának köszönhetően mind asztali, mind mobil eszközökön optimális felhasználói élményt nyújtana az egyesületi vezetők, az edzők és a sportolók számára egyaránt.Célcsoport és oktatási célokAz alkalmazás tervezett felhasználói az egyesületi vezetők, az edzők és a sportolók. A fejlesztési projekt a szoftverfejlesztő és -tesztelő képzésben gyakoroltatja az adatbázis-tervezést, az SQL-t, a REST API készítését, a React komponenseket, a tesztelést és a dokumentálást.Tervezett végeredmény: az egyesületi vezető kezeli a tagokat, csoportokat, tagdíjakat és a pénzügyeket; az edző rögzíti az edzéseket, vezeti a digitális jelenléti ívet és kiadja a felszereléseket; a sportoló pedig áttekinti saját edzéseit, befizetéseit és a nála lévő eszközöket.Megjegyzés: Ez a README jelenleg a projekt tervét dokumentálja. A backend, a frontend, az adatbázis-scriptek és a Docker-konfiguráció későbbi megvalósítási lépések; jelenleg nem állítjuk, hogy futtatható alkalmazás tartozik a csomaghoz.2. Funkcionális követelményekModulElvárt funkcióTag- és edzőnyilvántartásSportolók, edzők és vezetők adatainak tárolása, tagsági státuszok, sportorvosi érvényesség és elérhetőségek kezeléseSportágak és csoportokSportágak, korosztályok és csoportok nyilvántartása, havi tagdíjak beállításaEdzés- és eseménynaptárEdzések, mérkőzések és egyesületi események helyszínének és időpontjának rögzítéseJelenléti ívDigitális jelenléti ívek vezetése eseményenként, sportorvosi és tagdíj-figyelmeztetésekkelTagdíj és pénzügyHavi tagdíj-előírások és befizetések kezelése (egyedi kedvezménnyel), valamint bevételek és kiadások nyilvántartásaSzertár nyilvántartásSporteszközök (pl. labda, stoplis cipő) nyilvántartása, kiadása sportolóknak és visszavételeFelhasználókVezető, edző és sportoló szerepkörök és jogosultságok kezelése3. Rendszerarchitektúra[ React Frontend (Asztali & Mobil) ]
-               │
-               ▼  (HTTP / JSON + JWT)
-[ Node.js + Express REST API ]
-               │
-               ▼  (SQL / Paraméterezett lekérdezések)
-[ MySQL Adatbázis ]
-A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi a kéréseket és a jogosultságokat, végrehajtja az üzleti szabályokat, majd JSON-választ ad.4. AdatmodellAz adatmodell a táblák fontosabb oszlopait, adattípusait, valamint az elsődleges (PK), idegen (FK) és egyedi (UNIQUE) kulcsokat mutatja.Adatmodell megnyitása teljes méretben5. Egyed–kapcsolat diagramAz ER-diagram a rendszer üzleti egyedeit és a közöttük lévő kapcsolatokat mutatja. A 1..1 kapcsolat a sportolok és a sportolo_tagsagok között biztosítja, hogy egy ember egyszerre csak egyetlen sportágban (csoportban) sportoljon.erDiagram
-    szerepkorok ||--o{ felhasznalok : "rendelkezik"
-    felhasznalok ||--o| edzok : "lehet"
-    felhasznalok ||--o| sportolok : "lehet"
-    sportagak ||--o{ csoportok : "tartalmaz"
-    korosztalyok ||--o{ csoportok : "besorol"
-    edzok ||--o{ csoportok : "vezet"
-    sportolok ||--|| sportolo_tagsagok : "tagja (1 sport)"
-    csoportok ||--o{ sportolo_tagsagok : "fogad"
-    tagsag_statuszok ||--o{ sportolo_tagsagok : "meghataroz"
-    sportolo_tagsagok ||--o{ tagdij_eloirasok : "kap"
-    tagdij_eloirasok ||--o{ befizetesek : "rendezve"
-    befizetesek ||--o| penzugyi_tranzakciok : "konyvelve"
-    csoportok ||--o{ esemenyek : "reszt_vesz"
-    helyszinek ||--o{ esemenyek : "helyszine"
-    esemenyek ||--o{ jelenleti_iv : "dokumental"
-    sportolok ||--o{ jelenleti_iv : "szerepel"
-    sportagak ||--o{ felszerelesek : "tartozik"
-    felszerelesek ||--o{ felszereles_kiadasok : "kiadva"
-    sportolok ||--o{ felszereles_kiadasok : "hasznal"
-Egyed–kapcsolat diagram megnyitása teljes méretben6. Adatbázistáblákfelhasznalok – rendszerfelhasználókid (PK), szerepkor_id (FK), nev, email (UNIQUE), jelszo_hash, telefonszam, szuletesi_datum, aktiv.A jelszót csak ellenőrzésre alkalmas, korszerű hash formájában szabad tárolni.szerepkorok – jogosultsági szintekid (PK), elnevezes (Vezeto, Edzo, Sportolo).edzok – edzőkid (PK), felhasznalo_id (FK, UNIQUE), vegzettseg.sportolok – sportolókid (PK), felhasznalo_id (FK, UNIQUE), igazolas_szam, orvosi_ervenyesseg.sportagak – sportágakid (PK), elnevezes.korosztalyok – korosztályokid (PK), elnevezes, min_eletkor, max_eletkor.csoportok – edzéscsoportokid (PK), sportag_id (FK), korosztaly_id (FK), edzo_id (FK), csoport_nev, havi_tagdij.tagsag_statuszok – tagsági állapotokid (PK), elnevezes (Aktiv, Felfuggesztett, Inaktiv).sportolo_tagsagok – sportoló tagságaid (PK), sportolo_id (FK, UNIQUE), csoport_id (FK), statusz_id (FK), csatlakozas_datuma, kilepes_datuma, egyedi_kedvezmeny_szazalek.Az egyedi sportolo_id biztosítja, hogy egy ember egyszerre csak egy sportágat űzhessen.tagdij_eloirasok – tagdíj-előírásokid (PK), tagsag_id (FK), osszeg, fizetesi_hatarido, allapot.befizetesek – befizetett tagdíjakid (PK), eloiras_id (FK), befizetett_osszeg, befizetes_ideje, fizetesi_mod.penzugyi_tranzakciok – bevételek és kiadásokid (PK), befizetes_id (FK, NULL), tipus (bevetel, kiadas), kategoria, osszeg, datum, leiras.helyszinek – helyszínekid (PK), elnevezes, cim.esemenyek – edzések és eseményekid (PK), csoport_id (FK), helyszin_id (FK), megnevezes, kezdes_idopontja, befejezes_idopontja.jelenleti_iv – jelenléti ívesemeny_id (PK, FK), sportolo_id (PK, FK), resztvett.felszerelesek – szertári felszerelésekid (PK), sportag_id (FK), megnevezes, leltari_szam (UNIQUE), meret, allapot.felszereles_kiadasok – kiadott felszerelésekid (PK), felszereles_id (FK), sportolo_id (FK), kiadas_datuma, visszahozatal_datuma, megjegyzes.7. REST API tervMetódusVégpontFeladatPOST/api/auth/loginBejelentkezés és token kiadásaGET/api/sportolokSportolók listázásaGET/api/sportolok/:idEgy sportoló lekérdezésePOST/api/sportolokÚj sportoló rögzítésePUT/api/sportolok/:idSportoló adatainak módosításaGET/api/esemenyekEdzések és események listázásaPOST/api/esemenyek/:id/jelenletiJelenléti ív mentéseGET/api/tagdijakTagdíj-előírások lekérdezésePOST/api/befizetesekTagdíj befizetésének rögzítéseGET/api/felszerelesekSzertári felszerelések listázásaPOST/api/felszerelesek/kiadasFelszerelés kiadása sportolónakPATCH/api/felszerelesek/visszavetel/:idFelszerelés visszavételeKésőbbi végpontcsoportok: /api/sportagak, /api/csoportok, /api/edzok, /api/penzugy, /api/statisztikak.Példa HTTP-kérés és tervezett válaszGET /api/felszerelesek?sportagId=1&allapot=uj[
-  {
-    "id": 14,
-    "sportag_id": 1,
-    "megnevezes": "Stoplis cipő",
-    "leltari_szam": "STOPLIS-014",
-    "meret": "42",
-    "allapot": "uj"
-  }
-]
-8. React felületA tervezett oldalak: bejelentkezés, vezérlőpult, sportolók és csoportok, edzés- és eseménynaptár, jelenléti ív, tagdíjak és pénzügy, szertár és felszerelés-kiadás. A reszponzív felületek külön jelezzék a betöltés, mentés, sikertelen kérés és üres találat állapotát.9. ProjektstruktúraVizsgaremek2026-2027/
-├── Backend/
-│   └── src/
-│       ├── config/
-│       ├── routes/
-│       ├── controllers/
-│       ├── services/
-│       ├── models/
-│       ├── middleware/
-│       └── app.js
-├── Frontend/
-│   └── src/
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
-├── docs/
-│   └── images/
-│       ├── adatmodell.png
-│       └── egyed_kapcsolat.png
-├── compose.yaml
-└── README.md
-A fenti fa a későbbi teljes alkalmazás célstruktúrája. A mostani dokumentációs csomag a README-t és a diagramképeket tartalmazza.10. Fejlesztési ütemtervSzakaszTanóraKövetelmények és specifikáció3Adatbázis-tervezés6MySQL és SQL-lekérdezések6Express előkészítése3Felhasználók, sportágak és csoportok REST API9Események, jelenléti ív és szertár REST API9Tagdíjak, befizetések és pénzügy REST API6React alapok6React–API integráció9Hitelesítés és jogosultságok6Docker és tesztelés6Dokumentáció és projektvédés6Összesen7511. Üzleti szabályokEgy sportoló egyszerre csak egy sportágban (csoportban) sportolhat.A sportoláshoz tagdíjfizetési kötelezettség kapcsolódik.Egy kiadott, még vissza nem hozott felszerelés nem adható ki újra másnak.Negatív összeg vagy érvénytelen adat nem engedélyezett.A backend minden bemeneti adatot ellenőriz, és paraméterezett SQL-lekérdezéseket használ.A befizetés rögzítése, a státuszfrissítés és a pénzügyi bevétel könyvelése egy tranzakcióban történik.A személyes és pénzügyi adatokat megfelelő jogosultság és adatvédelmi szabályok szerint kezeljük.12. Tesztelési terv[ ] Az adatbázis táblái és kulcsai létrejönnek.[ ] GET /api/sportolok működik.[ ] Hibás azonosítóra 404 érkezik.[ ] Új rekord felvitele után 201 érkezik.[ ] Hibás adatokra ellenőrzési hiba érkezik.[ ] A React felület megjeleníti az API válaszát.[ ] Egy ember második sportágba való felvételét a backend megakadályozza.[ ] Már kiadott felszerelés újbóli kiadását a backend megakadályozza.[ ] Sikertelen tranzakció után az adatok változatlanok maradnak.[ ] A Docker Compose szolgáltatásai sikeresen elindulnak.13. Dokumentáció és forrásokExpress útvonalkezelésReact hivatalos oktatóanyagMySQL tranzakciókDocker Compose14. Projektcsapat és feladatmegosztásKétszemélyes tanulói csapat esetén az alábbi felelősségi körök alkalmazhatók. A tervezés és a tesztelés közös feladat.FejlesztőElsődleges feladatKánnár ÁdámAdatbázis-tervezés, ER-modell, SQL-scriptek, Express API, üzleti logika, hitelesítés, API-tesztekÖtvös BarnabásReact reszponzív felület, komponensek, űrlapok, API-integráció, felhasználói tesztek, dokumentációVerziókezelési munkamenetEgy feladathoz külön fejlesztői ág (feature/...) készül.A módosítást a fejlesztő teszteli és dokumentálja.Pull requestben történik a kódellenőrzés.A jóváhagyott változtatás a main ágba kerül.A projekt állapota a README tesztelési ellenőrzőlistájában követhető.15. Telepítés és futtatásFontos: Ez a fejezet előkészítés. A jelenlegi dokumentációs csomag még nem tartalmazza a futtatáshoz szükséges backend- és frontend-projektet, illetve a compose.yaml fájlt. Az alábbi eljárás csak a megvalósítás után lesz használható.Tervezett fejlesztői környezetNode.js és npmMySQL adatbázisVisual Studio CodePostman (API-teszteléshez)Docker Desktop és Docker Compose (konténeres futtatáshoz)Tervezett indítási folyamatA GitHub-repozitórium klónozása.Környezeti változók beállítása .env.example alapján.A MySQL-adatbázis inicializálása a database/schema.sql és database/seed.sql fájlokkal.A Node.js backend függőségeinek telepítése és szerver indítása.A React frontend függőségeinek telepítése és fejlesztői szerver indítása.A REST API és a böngészős felület ellenőrzése.A pontos parancsokat a tényleges projektfájlok elkészítése után dokumentáljuk, hogy a README ne tartalmazzon nem működő utasításokat.16. Átadási feltételekAz 1.0-s verzió akkor tekinthető elkészültnek, ha:[ ] Az adatbázis új környezetben létrehozható és feltölthető.[ ] A REST API összes tervezett CRUD művelete dokumentált és tesztelt.[ ] A React felület támogatja a sportolók, edzések, tagdíjak és a szertár kezelését.[ ] A pénzügyi és kiadási műveleteknél az adatbázis-tranzakció megakadályozza a félkész állapotot.[ ] A jogosulatlan hozzáférést a backend visszautasítja.[ ] Az alkalmazás dokumentált módon elindítható.[ ] Elkészült a tesztjegyzőkönyv és a projektbemutató.
+# Vizsgaremek2026-2027
+Kánnár Ádám - Ötvös Barnabás
+# Vidéki sportegyesület működését elősegítő alkalmazás- Vizsgaremek-tervezet: 
+# 1. A projekt bemutatása - Tervezet
+A projekt célja egy olyan komplex webes szoftveralkalmazás elkészítése, amely valódi problémára nyújt hatékony megoldást: jelentősen megkönnyíti egy vidéki sportegyesület napi működését, adminisztrációját és belső kommunikációját. A kisebb egyesületek gyakran szembesülnek azzal a kihívással, hogy a tagjaik nyilvántartása, a tagdíjak beszedése, az edzéslátogatottság nyomon követése papír alapon történik.
+
+Az általunk fejlesztendő rendszer egyetlen központi, könnyen kezelhető és átlátható platformra terelné ezeket a folyamatokat. Az alkalmazás reszponzív kialakításának köszönhetően mind asztali, mind mobil eszközökön optimális felhasználói élményt nyújtana az egyesületi vezetők, az edzők, a sportolók számára egyaránt.
+
+# 2. A rendszer főbb funkciói - Tervezet
+Tag- és edzőnyilvántartás: biztosítaná a sportolók, edzők és vezetők adatainak tárolását, a tagsági viszonyok és elérhetőségek kezelését.
+
+Edzés- és eseménynaptár: lehetővé tenné az edzések, mérkőzések és egyesületi események időpontjainak rögzítését, valamint a digitális jelenléti ívek vezetését.
+
+Tagdíj- és pénzügyi adminisztráció: nyomon követné a tagsági díjak befizetését és alapfokú nyilvántartást biztosít az egyesületi bevételekről és kiadásokról.
+
+Szertár nyilvántartás: az egyesület szertárában található sporteszközöket tartaná nyilván.
+
+# 3. Technológiai megvalósítás
+Backend: REST API alapú szerveroldali logika felelne a biztonságos adatkezelésért,  a jogosultságok ellenőrzéséért és az adatbázis-kapcsolatért.
+
+Frontend: Reszponzív webes felület, amely asztali számítógépeken és mobil böngészőkben egyaránt felhasználóbarát interfészt biztosítana.
+
+Adatbázis: Strukturált, amely relációs adatmodell segítségével tárolná a felhasználók, sportágak, csapatok, edzések, jelenléti ívek és pénzügyi tranzakciók adatait.
