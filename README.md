@@ -52,7 +52,7 @@ flowchart TD
     PMA[phpMyAdmin] --> DB
 ```
 ## 4. Adatmodell
-[![Adatmodell](./adatmodell.png)](./adatmodell.png)
+[![Adatmodell](./adatmodell.png)](https://raw.githubusercontent.com/kannaradam/Vizsgaremek2026-2027/main/adatmodell.png)
 
 *(A teljes méretű nézethez kattints a képre!)*
 
