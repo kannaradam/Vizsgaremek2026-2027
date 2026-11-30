@@ -52,7 +52,9 @@ flowchart TD
     PMA[phpMyAdmin] --> DB
 ```
 ## 4. Adatmodell
+[![Adatmodell](./adatmodell.png)](./adatmodell.png)
 
+*(A teljes méretű nézethez kattints a képre!)*
 
 ## 5. Egyed–kapcsolat diagram
 
