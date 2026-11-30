@@ -45,8 +45,12 @@ Az általunk fejlesztendő rendszer egyetlen központi, könnyen kezelhető és 
 | **Felhasználók** | Vezető, edző és sportoló szerepkörök és jogosultságok kezelése |
 
 ## 3. Rendszerarchitektúra
-
-
+```mermaid
+flowchart TD
+    FE[React frontend] -->|HTTP / JSON| BE[Node.js + Express REST API]
+    BE -->|SQL| DB[(MySQL)]
+    PMA[phpMyAdmin] --> DB
+```
 ## 4. Adatmodell
 
 
